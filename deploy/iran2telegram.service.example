@@ -1,0 +1,23 @@
+[Unit]
+Description=Iran2Telegram Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iran2telegram
+Group=iran2telegram
+WorkingDirectory=/opt/iran2telegram/app
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/iran2telegram/app/.venv/bin/python /opt/iran2telegram/app/main.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/iran2telegram/data /opt/iran2telegram/work
+
+[Install]
+WantedBy=multi-user.target
